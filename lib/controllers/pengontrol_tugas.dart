@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'model_tugas.dart';
+import '../models/model_tugas.dart';
 
 class PengontrolTugas extends ChangeNotifier {
   final List<ModelTugas> daftar = [];

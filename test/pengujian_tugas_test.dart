@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tugasku/anggota/khoiri_faldi_marwan_hakim/pengontrol_tugas.dart';
+import 'package:tugasku/controllers/pengontrol_tugas.dart';
 
 void main() {
   test('menambah, menyelesaikan, dan menghapus tugas', () {

@@ -3,8 +3,7 @@
 ## TugasKu — Aplikasi Daftar Tugas Sederhana
 
 **Mata Kuliah:** Pemrograman Mobile  
-**Kelompok:** H1D024105 / Paket 5  
-**Tanggal:** 15 Desember 2026
+**Kelompok:** LapakSoed
 
 ## 1. Identitas Kelompok
 

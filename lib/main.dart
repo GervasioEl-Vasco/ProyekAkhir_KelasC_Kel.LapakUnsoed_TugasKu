@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'anggota/zacky_makarim/tema_aplikasi.dart';
-import 'anggota/talitha_novelia/tampilan_tugas.dart';
+import 'theme/tema_aplikasi.dart';
+import 'views/tampilan_tugas.dart';
 
 void main() => runApp(const AplikasiTugas());
 
