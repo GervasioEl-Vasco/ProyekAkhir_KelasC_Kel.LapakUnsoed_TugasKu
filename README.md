@@ -12,7 +12,10 @@ Aplikasi daftar tugas sederhana berbasis Flutter.
 ## Struktur anggota
 - Khoiri Faldi Marwan Hakim: model dan pengontrol tugas
 - Zacky Makarim: inisialisasi aplikasi, tema, dan widget ringkasan
-- Talitha Novelia: tampilan dan interaksi pengguna
+- Talitha Novelia Salsabila: tampilan dan interaksi pengguna
+
+## Poster Aplikasi
+![Poster Aplikasi TugasKu](LAPORAN/assets/poster_tugasku.png)
 
 ## Menjalankan
 ```bash
