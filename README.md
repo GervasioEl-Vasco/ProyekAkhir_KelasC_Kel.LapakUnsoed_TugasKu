@@ -37,7 +37,9 @@ lib/
 |---|---|---|
 | ![Halaman utama kosong](screenshots/kosong.png) | ![Daftar tugas](screenshots/daftar.png) | ![Tugas selesai](screenshots/selesai.png) |
 
-Poster aplikasi: [LAPORAN/assets/poster_tugasku.png](LAPORAN/assets/poster_tugasku.png)
+## Poster Aplikasi
+
+![Poster Aplikasi TugasKu](LAPORAN/assets/poster_tugasku.png)
 
 ## Fitur
 
