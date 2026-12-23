@@ -1,9 +1,3 @@
-/// Konfigurasi koneksi Supabase.
-///
-/// Anda dapat mengisi [supabaseUrl] dan [supabaseAnonKey] melalui:
-/// `--dart-define=SUPABASE_URL=... --dart-define=SUPABASE_ANON_KEY=...`
-/// atau langsung mengisi nilai `defaultValue` di bawah ini.
-/// Nilai bawaan saat ini menunjuk ke proyek Supabase TugasKu.
 class KonfigurasiSupabase {
   static const String supabaseUrl = String.fromEnvironment(
     'SUPABASE_URL',
