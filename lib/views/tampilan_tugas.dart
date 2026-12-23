@@ -3,26 +3,46 @@ import '../controllers/pengontrol_tugas.dart';
 import '../theme/tema_aplikasi.dart';
 
 class TampilanTugas extends StatefulWidget {
-  const TampilanTugas({super.key});
+  const TampilanTugas({super.key, this.pengontrol});
+
+  final PengontrolTugas? pengontrol;
 
   @override
   State<TampilanTugas> createState() => _KeadaanTampilanTugas();
 }
 
 class _KeadaanTampilanTugas extends State<TampilanTugas> {
-  final pengontrol = PengontrolTugas();
+  late final PengontrolTugas pengontrol;
+  late final bool _kelolaSendiri;
   final input = TextEditingController();
 
   @override
+  void initState() {
+    super.initState();
+    _kelolaSendiri = widget.pengontrol == null;
+    pengontrol = widget.pengontrol ?? PengontrolTugas();
+    pengontrol.addListener(_saatBerubah);
+    pengontrol.muatUlang();
+  }
+
+  void _saatBerubah() {
+    if (mounted) setState(() {});
+  }
+
+  @override
   void dispose() {
+    pengontrol.removeListener(_saatBerubah);
     input.dispose();
-    pengontrol.dispose();
+    if (_kelolaSendiri) {
+      pengontrol.dispose();
+    }
     super.dispose();
   }
 
-  void _tambah() {
-    setState(() => pengontrol.tambah(input.text));
+  Future<void> _tambah() async {
+    final teks = input.text;
     input.clear();
+    await pengontrol.tambah(teks);
   }
 
   @override
@@ -32,8 +52,13 @@ class _KeadaanTampilanTugas extends State<TampilanTugas> {
         title: const Text('TugasKu'),
         actions: [
           IconButton(
+            tooltip: 'Muat ulang',
+            onPressed: pengontrol.sedangMemuat ? null : pengontrol.muatUlang,
+            icon: const Icon(Icons.refresh),
+          ),
+          IconButton(
             tooltip: 'Hapus tugas selesai',
-            onPressed: () => setState(pengontrol.hapusSelesai),
+            onPressed: pengontrol.hapusSelesai,
             icon: const Icon(Icons.delete_sweep_outlined),
           ),
         ],
@@ -42,6 +67,24 @@ class _KeadaanTampilanTugas extends State<TampilanTugas> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
+            if (pengontrol.sedangMemuat)
+              const Padding(
+                padding: EdgeInsets.only(bottom: 12),
+                child: LinearProgressIndicator(),
+              ),
+            if (pengontrol.pesanError != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: MaterialBanner(
+                  content: Text(pengontrol.pesanError!),
+                  actions: [
+                    TextButton(
+                      onPressed: () => setState(() => pengontrol.pesanError = null),
+                      child: const Text('Tutup'),
+                    ),
+                  ],
+                ),
+              ),
             Row(children: [
               Expanded(
                 child: TextField(
@@ -80,10 +123,10 @@ class _KeadaanTampilanTugas extends State<TampilanTugas> {
                                     : null,
                               ),
                             ),
-                            onChanged: (_) => setState(() => pengontrol.ubahStatus(indeks)),
+                            onChanged: (_) => pengontrol.ubahStatus(indeks),
                             secondary: IconButton(
                               tooltip: 'Hapus',
-                              onPressed: () => setState(() => pengontrol.hapus(indeks)),
+                              onPressed: () => pengontrol.hapus(indeks),
                               icon: const Icon(Icons.delete_outline),
                             ),
                           ),
