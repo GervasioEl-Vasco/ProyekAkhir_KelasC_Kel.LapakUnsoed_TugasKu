@@ -1,40 +1,78 @@
-# TugasKu
+# ProyekAkhir_KelasC_Kel.LapakUnsoed_TugasKu
 
-Aplikasi daftar tugas sederhana berbasis Flutter.
+Aplikasi daftar tugas harian sederhana berbasis Flutter dengan penyimpanan cloud Supabase.
+
+## Identitas Kelompok — LapakSoed (Kelas C)
+
+| No | Nama | NIM | Peran |
+|---:|---|---|---|
+| 1 | Khoiri Faldi Marwan Hakim | H1D024105 | Model, pengontrol tugas, dan unit test |
+| 2 | Zacky Makarim | H1D024121 | Inisialisasi aplikasi, tema, dan widget ringkasan |
+| 3 | Talitha Novelia Salsabila | H1D024122 | Tampilan, interaksi pengguna, dan widget test |
+
+## Deskripsi
+
+TugasKu adalah aplikasi to-do list satu layar: pengguna mengetik nama tugas,
+menekan tombol **Tambah** (atau Enter), menandai tugas selesai lewat checkbox
+(teks otomatis tercoret), menghapus tugas satuan, atau menghapus seluruh tugas
+yang sudah selesai sekaligus. Kartu ringkasan di atas daftar selalu menampilkan
+progres `X dari Y tugas selesai`.
+
+Arsitektur kode mengikuti pola MVC modular:
+
+```
+lib/
+├── main.dart                          # Entry point + Supabase.initialize
+├── config/konfigurasi_supabase.dart   # URL & publishable key (dart-define)
+├── models/model_tugas.dart            # Entitas tugas
+├── controllers/pengontrol_tugas.dart  # State (ChangeNotifier)
+├── services/layanan_supabase.dart     # CRUD Supabase + fallback lokal
+├── theme/tema_aplikasi.dart           # Tema Material 3 & widget ringkasan
+└── views/tampilan_tugas.dart          # Halaman utama
+```
+
+## Screenshot
+
+| Halaman utama kosong | Daftar tugas | Tugas selesai |
+|---|---|---|
+| ![Halaman utama kosong](screenshots/kosong.png) | ![Daftar tugas](screenshots/daftar.png) | ![Tugas selesai](screenshots/selesai.png) |
+
+Poster aplikasi: [LAPORAN/assets/poster_tugasku.png](LAPORAN/assets/poster_tugasku.png)
 
 ## Fitur
-- Menambah tugas
-- Menandai tugas selesai
+
+- Menambah tugas (masukan kosong/berisi spasi diabaikan)
+- Menandai tugas selesai / batal selesai (checkbox + coretan)
 - Menghapus satu tugas
 - Menghapus semua tugas yang sudah selesai
-- Menampilkan jumlah tugas selesai
+- Menampilkan jumlah tugas selesai secara real-time
+- Penyimpanan cloud Supabase (data tetap ada setelah aplikasi ditutup)
+- Indikator muat, banner galat, dan tombol muat ulang
 
-## Struktur anggota
-- Khoiri Faldi Marwan Hakim: model dan pengontrol tugas
-- Zacky Makarim: inisialisasi aplikasi, tema, dan widget ringkasan
-- Talitha Novelia Salsabila: tampilan dan interaksi pengguna
+## Cara Menjalankan
 
-## Poster Aplikasi
-![Poster Aplikasi TugasKu](LAPORAN/assets/poster_tugasku.png)
-
-## Menjalankan
 ```bash
 flutter pub get
 flutter run
-flutter test
+flutter test          # 3 pengujian otomatis
+flutter analyze       # 0 isu
 ```
 
-## Supabase
-URL dan publishable key Supabase sudah disetel sebagai nilai bawaan aplikasi.
-Untuk menggantinya saat menjalankan aplikasi, gunakan:
+Koneksi Supabase sudah disetel sebagai nilai bawaan aplikasi. Untuk memakai
+proyek Supabase lain:
+
 ```bash
-flutter run --dart-define=SUPABASE_URL=https://PROJECT.supabase.co --dart-define=SUPABASE_ANON_KEY=sb_publishable_...
+flutter run \
+  --dart-define=SUPABASE_URL=https://PROJECT.supabase.co \
+  --dart-define=SUPABASE_ANON_KEY=sb_publishable_...
 ```
-Jalankan seluruh isi `supabase/schema.sql` di Supabase SQL Editor sebelum menggunakan aplikasi. Pastikan SQL ini dijalankan ulang jika aplikasi menampilkan `permission denied for table tugas` atau kode `42501`.
 
-Perintah Supabase yang paling penting adalah:
-```sql
-grant usage on schema public to anon, authenticated;
-grant select, insert, update, delete on table public.tugas to anon, authenticated;
-```
-# ProyekAkhir_KelasC_Kel.LapakUnsoed_TugasKu
+Sebelum menjalankan aplikasi, jalankan seluruh isi `supabase/schema.sql` di
+Supabase SQL Editor (membuat tabel `tugas`, RLS, dan kebijakan akses). Jalankan
+ulang SQL ini jika aplikasi menampilkan `permission denied for table tugas`
+atau kode `42501`.
+
+## Tautan
+
+- **Video demo (YouTube, 24 menit):** [Tugas Akhir Pemmob - Kelompok LapakSoed](https://youtu.be/47dNMo5aVPw)
+- **Laporan proyek:** `LAPORAN/LAPORAN_PROJECT_PEMROGRAMAN_MOBILE.pdf`

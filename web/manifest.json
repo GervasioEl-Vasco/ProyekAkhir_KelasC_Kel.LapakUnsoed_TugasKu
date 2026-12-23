@@ -1,11 +1,11 @@
 {
-    "name": "pixel_relic_studio",
-    "short_name": "pixel_relic_studio",
+    "name": "tugasku",
+    "short_name": "tugasku",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "Studio seni piksel, voxel, pegboard, dan komunitas",
+    "description": "Aplikasi daftar tugas harian sederhana berbasis Flutter",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -1,4 +1,4 @@
-package com.example.pixel_relic_studio
+package com.example.tugasku
 
 import io.flutter.embedding.android.FlutterActivity
 
