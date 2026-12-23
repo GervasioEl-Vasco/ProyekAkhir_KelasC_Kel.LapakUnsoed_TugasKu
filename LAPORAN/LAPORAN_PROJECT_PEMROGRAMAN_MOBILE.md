@@ -16,8 +16,9 @@
 ## 2. Ringkasan
 TugasKu adalah aplikasi daftar tugas sederhana untuk menambah, menyelesaikan,
 dan menghapus tugas. Data tersimpan pada tabel `tugas` di Supabase sehingga
-tetap ada setelah aplikasi ditutup; tersedia fallback lokal in-memory untuk
-pengujian.
+tetap ada setelah aplikasi ditutup; tersedia mode offline persisten
+(`--dart-define=PAKAI_SUPABASE=false`) yang menyimpan data ke berkas JSON di
+perangkat, serta penyimpanan in-memory khusus untuk pengujian.
 
 ## 3. Pembagian Coding
 | Anggota | File | Fungsi |
@@ -28,7 +29,7 @@ pengujian.
 
 ## 4. Pengujian
 Pengujian dijalankan dengan `flutter test` dan `flutter analyze`. **Hasil:
-3 pengujian berhasil dan tidak ada masalah analisis.**
+5 pengujian berhasil dan tidak ada masalah analisis.**
 
 ## 5. Berkas
 - Laporan lengkap: `LAPORAN_PROJECT_PEMROGRAMAN_MOBILE.pdf` / `.docx`

@@ -26,7 +26,7 @@ lib/
 ├── config/konfigurasi_supabase.dart   # URL & publishable key (dart-define)
 ├── models/model_tugas.dart            # Entitas tugas
 ├── controllers/pengontrol_tugas.dart  # State (ChangeNotifier)
-├── services/layanan_supabase.dart     # CRUD Supabase + fallback lokal
+├── services/layanan_supabase.dart     # CRUD Supabase + mode offline berkas JSON
 ├── theme/tema_aplikasi.dart           # Tema Material 3 & widget ringkasan
 └── views/tampilan_tugas.dart          # Halaman utama
 ```
@@ -47,6 +47,8 @@ Poster aplikasi: [LAPORAN/assets/poster_tugasku.png](LAPORAN/assets/poster_tugas
 - Menghapus semua tugas yang sudah selesai
 - Menampilkan jumlah tugas selesai secara real-time
 - Penyimpanan cloud Supabase (data tetap ada setelah aplikasi ditutup)
+- Mode offline persisten: data disimpan ke berkas JSON di perangkat
+  (`--dart-define=PAKAI_SUPABASE=false`) — tetap ada tanpa internet
 - Indikator muat, banner galat, dan tombol muat ulang
 
 ## Cara Menjalankan
@@ -54,12 +56,18 @@ Poster aplikasi: [LAPORAN/assets/poster_tugasku.png](LAPORAN/assets/poster_tugas
 ```bash
 flutter pub get
 flutter run
-flutter test          # 3 pengujian otomatis
+flutter test          # 5 pengujian otomatis
 flutter analyze       # 0 isu
 ```
 
-Koneksi Supabase sudah disetel sebagai nilai bawaan aplikasi. Untuk memakai
-proyek Supabase lain:
+Koneksi Supabase sudah disetel sebagai nilai bawaan aplikasi. Untuk menjalankan
+mode offline penuh (tanpa internet, data tersimpan di berkas JSON perangkat):
+
+```bash
+flutter run --dart-define=PAKAI_SUPABASE=false
+```
+
+Untuk memakai proyek Supabase lain:
 
 ```bash
 flutter run \

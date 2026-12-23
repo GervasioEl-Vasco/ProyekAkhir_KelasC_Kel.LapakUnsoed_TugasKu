@@ -6,7 +6,7 @@ import 'views/tampilan_tugas.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  if (KonfigurasiSupabase.sudahTerkonfigurasi) {
+  if (KonfigurasiSupabase.pakaiSupabase) {
     await Supabase.initialize(
       url: KonfigurasiSupabase.supabaseUrl,
       publishableKey: KonfigurasiSupabase.supabaseAnonKey,

@@ -6,9 +6,9 @@ import '../services/layanan_supabase.dart';
 class PengontrolTugas extends ChangeNotifier {
   PengontrolTugas({SumberDataTugas? sumberData})
       : _sumberData = sumberData ??
-            (KonfigurasiSupabase.sudahTerkonfigurasi
+            (KonfigurasiSupabase.pakaiSupabase
                 ? LayananSupabase()
-                : SumberDataLokal());
+                : SumberDataFile());
 
   final SumberDataTugas _sumberData;
   final List<ModelTugas> daftar = [];
@@ -17,6 +17,10 @@ class PengontrolTugas extends ChangeNotifier {
   String? pesanError;
 
   bool get memakaiSupabase => _sumberData is LayananSupabase;
+
+  /// True ketika aplikasi berjalan dalam mode offline persisten
+  /// (sumber data berkas JSON lokal, tanpa Supabase).
+  bool get modeOffline => _sumberData is SumberDataFile;
 
   Future<void> muatUlang() async {
     sedangMemuat = true;
